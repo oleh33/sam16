@@ -1,0 +1,26 @@
+@startuml
+
+interface IWeatherApiClient
+interface IWeatherParser
+interface IWeatherRepository
+interface IWeatherDisplay
+
+class WeatherService {
+    - _apiClient
+    - _parser
+    - _repository
+    - _display
+    + ProcessWeather()
+}
+
+IWeatherApiClient <|.. MockWeatherApiClient
+IWeatherParser <|.. SimpleWeatherParser
+IWeatherRepository <|.. InMemoryWeatherRepository
+IWeatherDisplay <|.. ConsoleWeatherDisplay
+
+WeatherService --> IWeatherApiClient
+WeatherService --> IWeatherParser
+WeatherService --> IWeatherRepository
+WeatherService --> IWeatherDisplay
+
+@enduml
